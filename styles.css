@@ -1,0 +1,895 @@
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', 'Comfortaa', sans-serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Floating decorative elements */
+.floating-elements {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+    }
+}
+
+/* Navigation Dots */
+.nav-dots {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 1000;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffb6c1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+
+.dot.active {
+    background: #ff69b4;
+    transform: scale(1.3);
+    opacity: 1;
+}
+
+.dot:hover {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+/* Slideshow Container */
+.slideshow-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Slides */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.6s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-content {
+    text-align: center;
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* Welcome Slide */
+.welcome-slide {
+    position: relative;
+}
+
+.cute-header {
+    background: white;
+    padding: 60px 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.small-text {
+    color: #ff69b4;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.main-title {
+    font-family: 'Comfortaa', cursive;
+    font-size: 72px;
+    color: #333;
+    margin: 20px 0;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #666;
+    margin-top: 10px;
+}
+
+.button-group {
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: none;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: #ff9a9e;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+}
+
+.btn-primary:hover {
+    background: #ff69b4;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.5);
+}
+
+/* Cute cats decoration */
+.cute-cats {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+/* Giriş sayfasındaki PNG kediler */
+.welcome-cats {
+    position: absolute;
+    inset: 0;              /* slide alanının tamamını kaplasın */
+    pointer-events: none;  /* butonlara tıklamayı engellemesin */
+}
+
+.welcome-cat {
+    position: absolute;
+    max-width: 230px;
+    height: auto;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.25));
+}
+
+/* Soldaki kedi */
+.welcome-cat-left {
+    bottom: -100px;   /* önceden -10px idi */
+    left: 1%;
+}
+
+/* Ortadaki büyük kedi */
+.welcome-cat-middle {
+    bottom: -170px;   /* önceden -30px idi */
+    left: 60%;
+    transform: translateX(-50%);
+    max-width: 260px;
+}
+
+/* Sağdaki kedi */
+.welcome-cat-right {
+    bottom: -120px;   /* önceden -5px idi */
+    right: 1%;
+}
+
+/* Mobilde biraz küçültelim ki ekranı bozmasın */
+@media (max-width: 768px) {
+    .welcome-cat {
+        max-width: 140px;
+    }
+    .welcome-cat-middle {
+        max-width: 170px;
+        bottom: -10px;
+    }
+}
+
+.cat {
+    font-size: 40px;
+    animation: bounce 2s infinite;
+}
+
+.cat-1 { animation-delay: 0s; }
+.cat-2 { animation-delay: 0.2s; }
+.cat-3 { animation-delay: 0.4s; }
+.cat-4 { animation-delay: 0.6s; }
+.cat-5 { animation-delay: 0.8s; }
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Message Card */
+.message-card {
+    background: white;
+    padding: 50px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ff9a9e);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.card-header {
+    margin-bottom: 20px;
+}
+
+.emoji-large {
+    font-size: 60px;
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.message-card h2 {
+    color: #333;
+    font-size: 36px;
+    margin-bottom: 30px;
+    font-family: 'Comfortaa', cursive;
+}
+
+.message-text {
+    color: #666;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.message-text p {
+    margin-bottom: 15px;
+}
+
+.decorative-line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+    margin: 30px auto 0;
+    border-radius: 2px;
+}
+
+/* Floating Hearts */
+.floating-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatHeart 6s infinite ease-in-out;
+    opacity: 0.7;
+}
+
+.heart-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart-2 {
+    top: 60%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.heart-3 {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: 4s;
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(30px, -30px) rotate(10deg);
+    }
+    66% {
+        transform: translate(-20px, 20px) rotate(-10deg);
+    }
+}
+
+/* 2. slayttaki ağlayan kediler */
+.apology-slide {
+    position: relative;
+}
+
+.apology-cats {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.apology-cat {
+    position: absolute;
+    max-width: 220px;
+    height: auto;
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.25));
+}
+
+/* Sol taraftaki büyük kedi */
+.apology-cat-left {
+    top: 14%;
+    left: 4%;
+}
+
+/* Sağ üstteki kedi */
+.apology-cat-right-top {
+    top: 10%;
+    right: 4%;
+    max-width: 190px;
+}
+
+/* Sağ altta kadraja giren kedi */
+.apology-cat-right-bottom {
+    bottom: -20px;
+    right: 6%;
+    max-width: 210px;
+}
+
+/* Mobilde biraz küçült */
+@media (max-width: 768px) {
+    .apology-cat {
+        max-width: 130px;
+    }
+
+    .apology-cat-left {
+        top: 1%;
+        left: 12%;
+    }
+
+    .apology-cat-right-top {
+        top: 6%;
+        right: 2%;
+    }
+
+}
+
+/* Photo Slide */
+.slide-title {
+    font-family: 'Comfortaa', cursive;
+    color: #333;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.photo-canvas {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+/* Draggable Photos */
+.draggable-photo {
+    position: absolute;
+    cursor: move;
+    transition: transform 0.2s ease;
+}
+
+.draggable-photo:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.draggable-photo img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    border: 5px solid white;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    color: #666;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.photo-message {
+    margin-top: 30px;
+    font-size: 20px;
+    color: #666;
+    font-style: italic;
+}
+
+/* GIF Slide */
+.gif-container {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.gif-container h2 {
+    color: #ff69b4;
+    margin-bottom: 30px;
+    font-family: 'Comfortaa', cursive;
+}
+
+.gif-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.gif-item img {
+    width: 250px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ffb6c1;
+}
+
+.love-text {
+    margin-top: 20px;
+}
+
+.animated-text {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ff9a9e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient 3s ease infinite;
+}
+
+@keyframes gradient {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Collage Slide */
+.photo-collage {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.1) !important;
+}
+
+.polaroid img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+}
+
+.polaroid p {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #666;
+    font-family: 'Comfortaa', cursive;
+}
+
+.cute-message {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #ff69b4;
+}
+
+/* Final Slide */
+.final-card {
+    background: white;
+    padding: 60px;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+/* Q&A Final Slide */
+.qa-slide {
+    position: relative;
+}
+
+.qa-card {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.qa-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.qa-state.active {
+    display: flex;
+}
+
+.qa-card .tenor-gif-embed {
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+.qa-title {
+    font-family: 'Comfortaa', cursive;
+    font-size: 26px;
+    color: #333;
+}
+
+.qa-subtitle {
+    font-size: 18px;
+    color: #666;
+}
+
+.qa-buttons {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+
+.qa-btn {
+    min-width: 110px;
+}
+
+.qa-yes {
+    background: #ff9a9e;
+    color: #fff;
+}
+
+.qa-yes:hover {
+    background: #ff69b4;
+}
+
+.qa-no {
+    background: #fff;
+    color: #ff69b4;
+    border: 2px solid #ffb6c1;
+}
+
+/* küçük ekran uyumu */
+@media (max-width: 768px) {
+    .qa-card {
+        padding: 30px 22px;
+    }
+    
+    .qa-title {
+        font-size: 22px;
+    }
+    
+    .qa-subtitle {
+        font-size: 16px;
+    }
+}
+
+.sparkles {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.final-card h2 {
+    font-family: 'Comfortaa', cursive;
+    font-size: 42px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.final-message p {
+    font-size: 20px;
+    color: #666;
+    margin: 15px 0;
+}
+
+.heart-animation {
+    font-size: 60px;
+    margin: 30px 0;
+    animation: heartBeat 1s infinite;
+}
+
+.btn-love {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: white;
+    margin-top: 20px;
+    font-size: 18px;
+    padding: 18px 45px;
+}
+
+.btn-love:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 154, 158, 0.5);
+}
+
+/* Love Explosion Effect */
+.love-explosion {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+.love-explosion.active {
+    display: block;
+}
+
+.love-particle {
+    position: absolute;
+    font-size: 30px;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Navigation Arrows */
+.nav-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border: 3px solid #ffb6c1;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 28px;
+    color: #ff69b4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-arrow:hover {
+    background: #ffb6c1;
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.nav-prev {
+    left: 30px;
+}
+
+.nav-next {
+    right: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 48px;
+    }
+    
+    .nav-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .nav-prev {
+        left: 10px;
+    }
+    
+    .nav-next {
+        right: 10px;
+    }
+    
+    .message-card,
+    .gif-container,
+    .final-card {
+        padding: 30px;
+    }
+    
+    .draggable-photo img {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .gif-item img {
+        width: 150px;
+        height: 120px;
+    }
+    
+    .photo-collage {
+        gap: 15px;
+    }
+    
+    .polaroid img {
+        width: 120px;
+        height: 120px;
+    }
+
+    /* Ortadaki büyük GIF slaytı (2.5) */
+.gif-middle-slide {
+    position: relative;
+}
+
+.big-gif-wrapper {
+    display: inline-block;
+    background: white;
+    padding: 28px;
+    border-radius: 26px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Konuşma balonu PNG */
+.speech-bubble {
+    position: absolute;
+    top: 10%;
+    left: 200%;
+    transform: translateX(-50%);
+    max-width: 480px;
+    width: 90%;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    z-index: 5;
+    animation: floatBubble 4s ease-in-out infinite;
+}
+
+@keyframes floatBubble {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, -10px);
+    }
+}
+
+@media (max-width: 768px) {
+    .speech-bubble {
+        top: 5%;
+        max-width: 320px;
+    }
+}
+
+.big-gif {
+    display: block;
+    max-width: 380px;
+    width: 100%;
+    border-radius: 22px;
+}
+
+.big-gif-caption {
+    margin-top: 24px;
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+}
+    
+@media (max-width: 768px) {
+    .big-gif-wrapper {
+        padding: 20px;
+    }
+    .big-gif {
+        max-width: 280px;
+    }
+    .big-gif-caption {
+        font-size: 16px;
+    }
+}
+
+/* YES ekranındaki havai fişekler */
+.qa-state-yes {
+    position: relative;
+    overflow: hidden; /* kıvılcımlar kart dışına taşmasın istersen */
+  }
+  
+  #fireworksCanvas {
+    position: absolute;
+    inset: 0;          /* kartın tamamını kapla */
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;        /* altta kalsın */
+  }
+  
+  /* Yazı / gif kartın üzerinde kalsın diye */
+  .qa-state-yes > *:not(#fireworksCanvas) {
+    position: relative;
+    z-index: 1;
+  }
+}

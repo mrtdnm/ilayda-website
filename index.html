@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Ilayda With Love 💕</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating decorations -->
+    <div class="floating-elements"></div>
+    
+    <!-- Navigation dots -->
+    <div class="nav-dots">
+        <span class="dot active" data-slide="0"></span>
+        <span class="dot" data-slide="1"></span>
+        <span class="dot" data-slide="2"></span>
+        <span class="dot" data-slide="3"></span>
+        <span class="dot" data-slide="4"></span>
+        <span class="dot" data-slide="5"></span>
+    </div>
+
+    <!-- Main slideshow container -->
+    <div class="slideshow-container">
+        
+        <!-- Slide 1: Welcome -->
+        <div class="slide active" id="slide-1">
+            <div class="slide-content welcome-slide">
+                <div class="cute-header">
+                    <span class="small-text">benim biricik aşkım</span>
+                    <h1 class="main-title">İlayda</h1>
+                    <div class="subtitle">için bir özür hediyesi(lütfen beni affet)💕</div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="nextSlide()">Open My Heart</button>
+                </div>
+                <div class="cute-cats">
+                    <div class="cat cat-1">🐱</div>
+                    <div class="cat cat-2">😺</div>
+                    <div class="cat cat-3">😸</div>
+                    <div class="cat cat-4">😻</div>
+                    <div class="cat cat-5">😽</div>
+                </div>
+                <!-- PNG kediler -->
+                <div class="welcome-cats">
+                    <img src="resimlerrr/cicek2.png"   alt="Cute cat with rose"    class="welcome-cat welcome-cat-left">
+                    <img src="resimlerrr/cicek3.png" alt="Cute surprised cat"    class="welcome-cat welcome-cat-middle">
+                    <img src="resimlerrr/cicek1.png"  alt="Cute cat with flowers" class="welcome-cat welcome-cat-right">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Apology -->
+        <div class="slide" id="slide-2">
+            <div class="slide-content apology-slide">
+                <div class="message-card">
+                    <div class="card-header">
+                        <span class="emoji-large">💔</span>
+                    </div>
+                    <h2>Özür dilerim aşkım...</h2>
+                    <div class="message-text">
+                        <p>Dün Your Lie In April izleyip ağladıktan sonra (baya mantıklı bu arada ben de deli gibi ağlardım) beni aradın ve ben bir odun olduğum için bunu fark edemedim...</p>
+                        <p>Tüm gece içime dert oldu, sen uyumadan önce doğru düzgün özür de dileyemedim zaten.</p>
+                        <p>Konu belki de kapandı ama benim fark etmemiş olmam belki de seni kırdı gibi hissettim, bilmiyorum belki de abartıyorum (imkansız) ama yani içim bir türlü rahat etmedi... 🥺</p>
+                    </div>
+                    <div class="decorative-line"></div>
+                </div>
+                <div class="apology-cats">
+        
+                    <!-- sağ üstteki ağlayan kedi -->
+                    <img src="resimlerrr/agla2.png" alt="Sad cat right top"
+                         class="apology-cat apology-cat-right-top">
+        
+                </div>
+                <div class="floating-heart heart-1">💕</div>
+                <div class="floating-heart heart-2">💖</div>
+                <div class="floating-heart heart-3">💗</div>
+            </div>
+        </div>
+
+                <!-- Slide 3: Big GIF  -->
+                <div class="slide" id="slide-3-gif">
+                    <div class="slide-content gif-middle-slide">
+                        <img src="resimlerrr/balon.png" alt="speech bubble" class="speech-bubble">
+                        <div class="big-gif-wrapper">
+                            <!-- BURAYA kendi GIF'inin yolunu yazacaksın -->
+                            <img src="resimlerrr/kaori.gif"
+                                 alt="Your Lie in April vibe"
+                                 class="big-gif">
+                        </div>
+                        <p class="big-gif-caption">
+                            Kaori gerçekleri tükürüyor gibi burda... 🥺💗
+                        </p>
+                    </div>
+                </div>
+
+
+        <!-- Slide 4: More Photos -->
+        <div class="slide" id="slide-5">
+            <div class="slide-content collage-slide">
+                <h2 class="slide-title">Baksana şu güzelliğe, ben bunu nasıl üzerim...</h2>
+                <div class="photo-collage">
+                    <div class="polaroid" style="transform: rotate(-5deg);">
+                        <img src="resimlerrr/guzel1.JPG" alt="Us">
+                        <p></p>
+                    </div>
+                    <div class="polaroid" style="transform: rotate(3deg);">
+                        <img src="resimlerrr/guzel2.JPG" alt="Love">
+                        <p></p>
+                    </div>
+                    <div class="polaroid" style="transform: rotate(-3deg);">
+                        <img src="resimlerrr/guzel3.JPG" alt="Together">
+                        <p></p>
+                    </div>
+                </div>
+                <div class="cute-message">
+                    <p>Maşallah... çok şanslıyım 🙏🙏🙏</p>
+                </div>
+            </div>
+        </div>
+        <!-- Slide 5: GIF Love -->
+        <div class="slide" id="slide-4">
+            <div class="slide-content gif-slide">
+                <div class="gif-container">
+                    <h2>Canım aşkım...</h2>
+                    <div class="gif-grid">
+                        <div class="gif-item">
+                            <img src="resimlerrr/gif1.gif" alt="Love GIF">
+                        </div>
+                    </div>
+                    <div class="love-text">
+                        <span class="animated-text">Seni çok seviyorum bir daha ağladığında fark etmeye özen göstericem... (böyle diyince bi iyice kötü hissettim kendimi ama yani evet.. hayat...)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+                <!-- Slide 6: Beni affettin mi? (Evet / Hayır oyunu) -->
+                <div class="slide" id="slide-6">
+                    <div class="slide-content qa-slide">
+                        <div class="qa-card" id="qa-card">
+                            
+                            <!-- STATE 0 -->
+                            <div class="qa-state qa-state-0 active">
+                                <div class="tenor-gif-embed" data-postid="22885016" data-share-method="host" data-aspect-ratio="1.04918" data-width="100%">
+                                    <a href="https://tenor.com/view/manja-gif-22885016">Manja Sticker</a>from
+                                    <a href="https://tenor.com/search/manja-stickers">Manja Stickers</a>
+                                </div>
+                                <h2 class="qa-title">Beni affettin mi aşkımmmmmmm 🤗</h2>
+                                <p class="qa-subtitle">heğğğğğ?????</p>
+                            </div>
+        
+                            <!-- STATE 1 -->
+                            <div class="qa-state qa-state-1">
+                                <div class="tenor-gif-embed" data-postid="22050818" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                                    <a href="https://tenor.com/view/mochi-gif-22050818">Mochi Sticker</a>from
+                                    <a href="https://tenor.com/search/mochi-stickers">Mochi Stickers</a>
+                                </div>
+                                <h2 class="qa-title">yo 🙄</h2>
+                                <p class="qa-subtitle">olmaz😥</p>
+                            </div>
+        
+                            <!-- STATE 2 -->
+                            <div class="qa-state qa-state-2">
+                                <div class="tenor-gif-embed" data-postid="15195810" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                                    <a href="https://tenor.com/view/couple-forgive-me-asking-for-forgiveness-begging-crying-gif-15195810">Couple Forgive Me Sticker</a>from
+                                    <a href="https://tenor.com/search/couple-stickers">Couple Stickers</a>
+                                </div>
+                                <h2 class="qa-title">yoo 😣</h2>
+                                <p class="qa-subtitle">valla olmaz yani😣</p>
+                            </div>
+        
+                            <!-- STATE 3 (Hayır kaçar) -->
+                            <div class="qa-state qa-state-3">
+                                <div class="tenor-gif-embed" data-postid="15974530976611222074" data-share-method="host" data-aspect-ratio="1.26923" data-width="100%">
+                                    <a href="https://tenor.com/view/peach-goma-phone-gif-15974530976611222074">Peach Goma Phone Sticker</a>from
+                                    <a href="https://tenor.com/search/peach+goma-stickers">Peach Goma Stickers</a>
+                                </div>
+                                <h2 class="qa-title">YOOOOOOOOO😭</h2>
+                                <p class="qa-subtitle">imkansız😭</p>
+                            </div>
+        
+                            <!-- YES STATE -->
+                            <div class="qa-state qa-state-yes">
+                                <div class="tenor-gif-embed" data-postid="253027946666209433" data-share-method="host" data-aspect-ratio="1.37853" data-width="100%">
+                                    <a href="https://tenor.com/view/mochi-cat-mochi-and-goma-goma-and-peach-mochi-mochi-peach-cat-gif-gif-253027946666209433">Mochi Cat GIF</a>from
+                                    <a href="https://tenor.com/search/mochi-gifs">Mochi GIFs</a>
+                                </div>
+                                <h2 class="qa-title">LETSGOOOOOOOOOOO 😘</h2>
+                                <p class="qa-subtitle">yerummmmmmmm 💗</p>
+                                <canvas id="fireworksCanvas"></canvas>
+                            </div>
+        
+                            <!-- Butonlar -->
+                            <div class="qa-buttons" id="qa-buttons">
+                                <button class="btn qa-btn qa-yes">Evet</button>
+                                <button class="btn qa-btn qa-no" id="qa-no-move">Hayır</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="nav-arrow nav-prev" onclick="previousSlide()">
+        <span>‹</span>
+    </button>
+    <button class="nav-arrow nav-next" onclick="nextSlide()">
+        <span>›</span>
+    </button>
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
